@@ -6,44 +6,39 @@
     <title>Cat Fact Explorer</title>
     <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
-    <div class="container">
 
-         <img
-        class="banner"
-        src="CAT1.jpg"
-        alt="Cat Banner">
+<div class="container">
 
-        <h1> &#128049 Cat Fact Explorer</h1>
+    <h1>🐱 Cat Fact Explorer</h1>
 
-        <p class="subtitle">
-            Discover fascinating facts about cats from around the world.
-        </p>
+    <p class="subtitle">
+        Discover amazing facts about cats!
+    </p>
 
-        <div class="control">
-            <label for="factCount">Select Number of Facts</label>
-            <select  id="factCount">
-                <option value="1">1</option>
-                <option value="2">2</option>
-                <option value="3">3</option>
-                <option value="4">4</option>
-                <option value="5">5</option>
-                <option value="6">6</option>
-                <option value="7">7</option>
-                <option value="8">8</option>
-                <option value="9">9</option>
-                <option value="10">10</option>
-            </select>
+    <label for="factCount">Number of Facts</label>
 
-            <button onclick="displayCatFact()">
-                Get Facts
-            </button>
-        </div>
+    <select id="factCount">
 
-        <div id="factsContainer"></div>
-    </div>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
 
-    <script src="script.js"></script>
+    </select>
+
+    <br><br>
+
+    <button id="factButton">
+        Get Facts
+    </button>
+
+    <div id="factsContainer"></div>
+
+</div>
+
+<script src="script.js"></script>
+
 </body>
 </html>
