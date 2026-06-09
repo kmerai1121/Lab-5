@@ -121,103 +121,88 @@ document
 // PART 4 - DISPLAY CAT FACTS
 // ===================================================
 
-async function displayCatFacts(){
+async function displayCatFacts() {
 
     const factNumber =
-
-    document.getElementById(
-        "factCount"
-    ).value;
+        document.getElementById("factCount").value;
 
     const factsContainer =
+        document.getElementById("factsContainer");
 
-    document.getElementById(
-        "factsContainer"
-    );
+    factsContainer.innerHTML = "";
 
-    factsContainer.innerHTML =
+    // Array of cat facts
+    const catFacts = [
 
-    `
-    <h2 class="error">
-    Loading cute cats... 🐱
-    </h2>
-    `;
+        "Cats sleep for about 70% of their lives.",
 
-    try{
+        "A group of cats is called a clowder.",
 
-        const response = await fetch(
+        "Cats can rotate their ears 180 degrees.",
 
-            `https://catfact.ninja/facts?limit=${factNumber}`
+        "A cat's nose print is unique, just like a human fingerprint.",
 
-        );
+        "Cats have over 20 muscles that control their ears.",
 
-        if(!response.ok){
+        "The world's oldest cat lived to be 38 years old.",
 
-            throw new Error(
-                "Unable to fetch cat facts."
-            );
+        "Cats can jump up to six times their body length.",
 
-        }
+        "Most cats have no eyelashes.",
 
-        const data = await response.json();
+        "Cats communicate by meowing mainly with humans.",
 
-        factsContainer.innerHTML = "";
+        "A cat can run at speeds of up to 30 miles per hour.",
 
-        data.data.forEach((factObject,index)=>{
+        "Ancient Egyptians considered cats sacred animals.",
 
-            const card =
+        "Cats have five toes on their front paws and four on their back paws.",
 
-            document.createElement(
-                "div"
-            );
+        "Whiskers help cats determine if they can fit through small spaces.",
 
-            card.classList.add(
-                "factCard"
-            );
+        "Cats spend a large part of their day grooming themselves.",
 
-            card.innerHTML =
+        "The hearing of cats is better than that of dogs and humans."
 
-            `
+    ];
+
+    card.innerHTML = `
+
+    <img
+    src="images/cat${i + 1}.jpg"
+    alt="Cat Image">
+
+    <div class="factInfo">
+
+        <h3>🐾 Cat Fact ${i + 1}</h3>
+
+        <p>${catFacts[i]}</p>
+
+    </div>`;
+
+    for(let i = 0; i < factNumber; i++){
+
+        const card = document.createElement("div");
+
+        card.classList.add("factCard");
+
+        card.innerHTML = `
+
             <img
             src="https://cataas.com/cat?${Math.random()}"
             alt="Cat Image">
 
             <div class="factInfo">
 
-                <h3>
-                🐾 Cat Fact ${index+1}
-                </h3>
+                <h3>🐾 Cat Fact ${i + 1}</h3>
 
-                <p>
-                ${factObject.fact}
-                </p>
+                <p>${catFacts[i]}</p>
 
             </div>
-            `;
 
-            factsContainer.appendChild(
-                card
-            );
-
-        });
-
-    }
-
-    catch(error){
-
-        factsContainer.innerHTML =
-
-        `
-        <h2 class="error">
-
-        Error loading cat facts.
-
-        Please try again later.
-
-        </h2>
         `;
 
-        console.log(error);
+        factsContainer.appendChild(card);
 
     }
 
