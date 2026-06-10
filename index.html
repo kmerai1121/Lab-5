@@ -10,31 +10,47 @@
 
 <div class="container">
 
+    <img
+        class="banner"
+        src="images/CAT1.jpg"
+        alt="Cat Banner">
+
     <h1>🐱 Cat Fact Explorer</h1>
 
     <p class="subtitle">
-        Discover amazing facts about cats!
+        Discover fascinating facts about cats from around the world.
     </p>
 
-    <label for="factCount">Number of Facts</label>
+    <div class="controls">
 
-    <select id="factCount">
+        <label for="factCount">
+            Number of Facts
+        </label>
 
-        <option value="1">1</option>
-        <option value="2">2</option>
-        <option value="3">3</option>
-        <option value="4">4</option>
-        <option value="5">5</option>
+        <select id="factCount">
 
-    </select>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+            <option value="7">7</option>
+            <option value="8">8</option>
+            <option value="9">9</option>
+            <option value="10">10</option>
 
-    <br><br>
+        </select>
 
-    <button id="factButton">
-        Get Facts
-    </button>
+        <button onclick="displayCatFacts()">
+            Get Facts
+        </button>
 
-    <div id="factsContainer"></div>
+    </div>
+
+    <div id="factsContainer">
+
+    </div>
 
 </div>
 
